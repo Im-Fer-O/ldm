@@ -15,12 +15,12 @@
 
   <!-- Encabezado -->
   <header class="caja-titulo">
-  <div class="marca-titulo">
-    <img src="goupi.png" alt="Logo Gou Pi" class="logo-titulo" />
-    <h1><span class="acento-azul">Gou Pi¬</span></h1>
-  </div>
-  <p>Tu guía de baños y bebederos gratuitos</p>
-</header>
+    <div class="marca-titulo">
+      <img src="goupi.png" alt="Logo Gou Pi" class="logo-titulo" />
+      <h1><span class="acento-azul">Gou Pi¬</span></h1>
+    </div>
+    <p>Tu guía de baños y bebederos gratuitos</p>
+  </header>
 
   <!-- Mapa de Palma -->
   <section class="caja-mapa" aria-label="Mapa de baños y bebederos en Palma">
@@ -54,27 +54,14 @@
     }).addTo(mapa);
 
     const imgBano = 'pinwc.png';
-
     const imgBebedero = 'pinagua.png';
-
-    const svgWc = `
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path fill="currentColor" d="M7 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm1 6H5a2 2 0 0 0-2 2v5h2v5h2V11h1V9zm6-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm3 6h-6a2 2 0 0 0-2 2v4h2v7h2v-7h2v7h2v-7h2v-4a2 2 0 0 0-2-2z"/>
-      </svg>
-    `;
-
-    const svgH2o = `
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-        <path fill="currentColor" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-      </svg>
-    `;
 
     const puntosPalma = [
       // Baños (wc)
       {
-        id: "baño-intermodal",
-        tipo: "wc",
-        nombre: "Baños Estación Intermodal",
+        id: 'baño-intermodal',
+        tipo: 'wc',
+        nombre: 'Baños Estación Intermodal',
         direccion: "Plaça d'Espanya, s/n, Centre",
         coords: [39.5764, 2.6548]
       },
@@ -215,7 +202,6 @@
       const esBano = punto.tipo === 'wc';
       const etiqueta = esBano ? 'WC' : 'H2O';
       const clasePin = esBano ? 'pin-wc' : 'pin-h2o';
-      const svgPin = esBano ? svgWc : svgH2o;
       const contenidoPin = esBano
         ? `<img src="${imgBano}" alt="" style="width:27px;height:27px;display:block;">`
         : `<img src="${imgBebedero}" alt="" style="width:36px;height:36px;display:block;">`;
@@ -227,9 +213,15 @@
         iconAnchor: [24, 24]
       });
 
-      L.marker(punto.coords, { icon: icono })
+      const marcador = L.marker(punto.coords, { icon: icono })
         .addTo(mapa)
-        .bindPopup(`<strong>${etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`);
+        .bindTooltip(`<strong>${etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`, {
+          direction: 'top',
+          offset: [0, -18]
+        });
+
+      marcador.on('mouseover', () => marcador.openTooltip());
+      marcador.on('mouseout', () => marcador.closeTooltip());
 
       const contenidoVisual = esBano
         ? `<div class="pin-wc"><img src="${imgBano}" alt="${etiqueta} - ${punto.nombre}"></div>`
