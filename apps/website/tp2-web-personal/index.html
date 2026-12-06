@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gou Pi · Palma Útil</title>
+  <title>Gou Pi¬</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,9 +15,12 @@
 
   <!-- Encabezado -->
   <header class="caja-titulo">
-    <h1><span class="acento-azul">Gou Pi</span></h1>
-    <p>Tu guía de baños y bebederos gratuitos</p>
-  </header>
+  <div class="marca-titulo">
+    <img src="goupi.png" alt="Logo Gou Pi" class="logo-titulo" />
+    <h1><span class="acento-azul">Gou Pi¬</span></h1>
+  </div>
+  <p>Tu guía de baños y bebederos gratuitos</p>
+</header>
 
   <!-- Mapa de Palma -->
   <section class="caja-mapa" aria-label="Mapa de baños y bebederos en Palma">
@@ -39,12 +42,8 @@
 
   <!-- Pie de página -->
   <footer class="pie-pagina">
-    <p>Desarrollado por <strong>Fernando Ovando</strong> · Materia: <strong>Lenguaje de Marcas</strong></p>
+    <p>Creado por <strong>Fernando Ovando</strong> · Materia: <strong>Lenguaje de Marcas</strong></p>
   </footer>
-
-
-
-
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
@@ -73,12 +72,12 @@
     const puntosPalma = [
       // Baños (wc)
       {
-  id: "baño-intermodal",
-  tipo: "wc",
-  nombre: "Baños Estación Intermodal",
-  direccion: "Plaça d'Espanya, s/n, Centre",
-  coords: [39.5764, 2.6548]
-},
+        id: "baño-intermodal",
+        tipo: "wc",
+        nombre: "Baños Estación Intermodal",
+        direccion: "Plaça d'Espanya, s/n, Centre",
+        coords: [39.5764, 2.6548]
+      },
       {
         id: 'baño-parc-mar',
         tipo: 'wc',
@@ -218,23 +217,24 @@
       const clasePin = esBano ? 'pin-wc' : 'pin-h2o';
       const svgPin = esBano ? svgWc : svgH2o;
       const contenidoPin = esBano
-        ? `<img src="${imgBano}" alt="" style="width:18px;height:18px;display:block;">`
-        : `<img src="${imgBebedero}" alt="" style="width:24px;height:24px;display:block;">`;
+        ? `<img src="${imgBano}" alt="" style="width:27px;height:27px;display:block;">`
+        : `<img src="${imgBebedero}" alt="" style="width:36px;height:36px;display:block;">`;
 
       const icono = L.divIcon({
         className: 'pin-limpio',
-       html: `<div class="${clasePin}">${contenidoPin}</div>`,
-        iconSize: [32, 32],
-        iconAnchor: [16, 16]
+        html: `<div class="${clasePin}">${contenidoPin}</div>`,
+        iconSize: [48, 48],
+        iconAnchor: [24, 24]
       });
 
       L.marker(punto.coords, { icon: icono })
         .addTo(mapa)
         .bindPopup(`<strong>${etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`);
 
-   const contenidoVisual = esBano
-  ? `<div class="pin-wc"><img src="${imgBano}" alt="${etiqueta} - ${punto.nombre}"></div>`
-  : `<img src="${imgBebedero}" alt="${etiqueta} - ${punto.nombre}">`;
+      const contenidoVisual = esBano
+        ? `<div class="pin-wc"><img src="${imgBano}" alt="${etiqueta} - ${punto.nombre}"></div>`
+        : `<img src="${imgBebedero}" alt="${etiqueta} - ${punto.nombre}">`;
+
       const celda = document.createElement('div');
       celda.className = 'celda-punto';
       celda.dataset.id = punto.id;

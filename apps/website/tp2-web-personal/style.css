@@ -244,3 +244,22 @@ body::before {
   object-fit: contain;
   display: block;
 }
+
+.marca-titulo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.logo-titulo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.marca-titulo h1 {
+  margin-bottom: 0;
+}
