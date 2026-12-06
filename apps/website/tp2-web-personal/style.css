@@ -9,8 +9,8 @@ body {
   font-family: Arial, sans-serif;
   font-size: 15px;
   background-color: #f4f6f8;
-  color: #222;
-  padding: 20px;
+  color: #222222;
+  padding: 0 0 2rem 0;
 }
 
 body::before {
@@ -26,10 +26,10 @@ body::before {
   z-index: -1;
 }
 
-.caja-titulo,
+
 .caja-mapa,
-.contenedor-columnas,
-.pie-pagina {
+.contenedor-columnas
+ {
   max-width: 900px;
   margin-left: auto;
   margin-right: auto;
@@ -37,38 +37,44 @@ body::before {
 
 /* 1. Cabecera con título y subtítulo unificados */
 .caja-titulo {
+  width: 100%;
   text-align: center;
-  background-color: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
-  padding: 20px 18px;
+  background: linear-gradient(135deg, #0077b6 0%, #005f8d 100%);
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(0, 119, 182, 0.22);
+  padding: 1.75rem 1.25rem;
   margin-bottom: 1.75rem;
 }
-
 .caja-titulo h1 {
   font-size: 28px;
-  color: #0f4c5c;
+  color: #ffffff;
   margin-bottom: 6px;
+}
+
+.caja-titulo h1 span
+ {
+  color:#0077B6;
 }
 
 .caja-titulo p {
   font-size: 18px;
-  color: #555;
+  color: #e0f4ff;
 }
-
 /* 2. Mapa de Palma */
 .caja-mapa {
   background-color: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   padding: 12px;
- margin-bottom: 1.75rem;
+  margin-bottom: 1.75rem;
 }
 
 #mapa-palma {
   width: 100%;
   height: 380px;
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 /* Etiqueta junto a cada pin del mapa */
@@ -84,11 +90,11 @@ body::before {
 }
 
 .etiqueta-bano {
-  background-color: #d97706;
+  background-color: #0077B6;
 }
 
 .etiqueta-bebedero {
-  background-color: #0284c7;
+  background-color: #008489;
 }
 
 /* 3. Dos columnas */
@@ -102,62 +108,77 @@ body::before {
 .columna {
   flex: 1;
   background-color: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   padding: 16px;
 }
 
 .columna h2 {
   font-size: 18px;
+  color: #222222;
   margin-bottom: 14px;
   padding-bottom: 8px;
-  border-bottom: 2px solid #e5e7eb;
+  border-bottom: 2px solid #0077B6;
 }
 
 .celda-punto {
   display: flex;
   align-items: center;
   gap: 12px;
-  border: 1px solid #e5e7eb;
-  border-radius: 6px;
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   padding: 10px;
   margin-bottom: 12px;
-  background-color: #fafafa;
+  background-color: #ffffff;
 }
 
 .celda-punto img {
   width: 64px;
   height: 48px;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 8px;
   flex-shrink: 0;
 }
 
 .celda-punto .nombre {
   font-weight: bold;
   font-size: 15px;
+  color: #222222;
   margin-bottom: 3px;
 }
 
 .celda-punto .direccion {
   font-size: 15px;
-  color: #555;
+  color: #717171;
 }
 
 /* 4. Pie de página */
 .pie-pagina {
+  width: 100%;
   text-align: center;
-  background-color: #ffffff;
-  border: 1px solid #d0d7de;
-  border-radius: 8px;
-  padding: 1rem 1.125rem;
-  margin-top: 1.75rem;
-  margin-bottom: 1.5rem;
-  color: #555555;
-  font-size: 0.9375rem; /* ~15px */
+  background-color: #005f8d;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.15rem 1.25rem;
+  margin-top: 2rem;
+  color: #e0f4ff;
+  font-size: 0.9375rem;
+}
+
+.pie-pagina strong {
+  color: #ffffff;
 }
 
 @media (max-width: 700px) {
+  .caja-mapa,
+  .contenedor-columnas {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
   .contenedor-columnas {
     flex-direction: column;
   }
