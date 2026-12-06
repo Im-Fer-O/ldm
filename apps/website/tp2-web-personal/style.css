@@ -1,0 +1,164 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  position: relative;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  background-color: #f4f6f8;
+  color: #222;
+  padding: 20px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("imagen5.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.caja-titulo,
+.caja-mapa,
+.contenedor-columnas,
+.pie-pagina {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 1. Cabecera con título y subtítulo unificados */
+.caja-titulo {
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 20px 18px;
+  margin-bottom: 1.75rem;
+}
+
+.caja-titulo h1 {
+  font-size: 28px;
+  color: #0f4c5c;
+  margin-bottom: 6px;
+}
+
+.caja-titulo p {
+  font-size: 18px;
+  color: #555;
+}
+
+/* 2. Mapa de Palma */
+.caja-mapa {
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 12px;
+ margin-bottom: 1.75rem;
+}
+
+#mapa-palma {
+  width: 100%;
+  height: 380px;
+  border-radius: 6px;
+}
+
+/* Etiqueta junto a cada pin del mapa */
+.etiqueta-pin {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.etiqueta-bano {
+  background-color: #d97706;
+}
+
+.etiqueta-bebedero {
+  background-color: #0284c7;
+}
+
+/* 3. Dos columnas */
+.contenedor-columnas {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  margin-bottom: 2rem; /* ~32px de margen inferior */
+}
+
+.columna {
+  flex: 1;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.columna h2 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.celda-punto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 6px;
+  padding: 10px;
+  margin-bottom: 12px;
+  background-color: #fafafa;
+}
+
+.celda-punto img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.celda-punto .nombre {
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 3px;
+}
+
+.celda-punto .direccion {
+  font-size: 15px;
+  color: #555;
+}
+
+/* 4. Pie de página */
+.pie-pagina {
+  text-align: center;
+  background-color: #ffffff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  padding: 1rem 1.125rem;
+  margin-top: 1.75rem;
+  margin-bottom: 1.5rem;
+  color: #555555;
+  font-size: 0.9375rem; /* ~15px */
+}
+
+@media (max-width: 700px) {
+  .contenedor-columnas {
+    flex-direction: column;
+  }
+}

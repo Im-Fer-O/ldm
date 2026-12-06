@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palma Util</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+ <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+ <!-- Div 1: Título y subtítulo-->
+<div class="caja-titulo">
+  <h1>Gou Pi</h1>
+  <p>Tu guía de baños y bebederos</p>
+</div>
+
+  <!-- Div 2: Mapa de Palma -->
+  <div class="caja-mapa">
+    <div id="mapa-palma"></div>
+  </div>
+
+  <!-- Div 3: Dos columnas (Baños a la izquierda, Bebederos a la derecha) -->
+  <div class="contenedor-columnas">
+    <div class="columna" id="columna-banos">
+      <h2>Baños Públicos</h2>
+    </div>
+
+    <div class="columna" id="columna-bebederos">
+      <h2>Bebederos</h2>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <footer class="pie-pagina">
+    <p>Desarrollado por <strong>Fernando Ovando</strong> · Materia: <strong>Lenguaje de Marcas</strong></p>
+  </footer>
+
+
+   <!-- INTERACTIVO -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const mapa = L.map('mapa-palma').setView([39.5715, 2.6502], 14);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(mapa);
+
+    const imgBano = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Public_toilet_sign_in_Europe.svg/320px-Public_toilet_sign_in_Europe.svg.png';
+    const imgBebedero = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Drinking_fountain.jpg/320px-Drinking_fountain.jpg';
+
+    const puntos = [
+      {
+        tipo: 'bano',
+        etiqueta: 'Baño',
+        nombre: 'Baños públicos Bisbe Campins',
+        direccion: 'Carrer del Bisbe Campins, Centre',
+        lat: 39.5756,
+        lng: 2.6489,
+        imagen: imgBano
+      },
+      {
+        tipo: 'bano',
+        etiqueta: 'Baño',
+        nombre: 'WC Plaça de la Feixina',
+        direccion: 'Plaça de la Feixina, 2, Ponent',
+        lat: 39.5707,
+        lng: 2.6409,
+        imagen: imgBano
+      },
+      {
+        tipo: 'bano',
+        etiqueta: 'Baño',
+        nombre: 'WC Parc de la Mar',
+        direccion: 'Zona Parc de la Mar, Centre',
+        lat: 39.5657,
+        lng: 2.6486,
+        imagen: imgBano
+      },
+      {
+        tipo: 'bebedero',
+        etiqueta: 'Bebedero',
+        nombre: 'Fuente Santa Pagesa',
+        direccion: 'Plaça de Santa Pagesa, 3A, Norte',
+        lat: 39.5784,
+        lng: 2.6517,
+        imagen: imgBebedero
+      },
+      {
+        tipo: 'bebedero',
+        etiqueta: 'Bebedero',
+        nombre: 'Fuente Passeig Mallorca',
+        direccion: 'Pg. de Mallorca, 5C, Centre',
+        lat: 39.5741,
+        lng: 2.6430,
+        imagen: imgBebedero
+      },
+      {
+        tipo: 'bebedero',
+        etiqueta: 'Bebedero',
+        nombre: 'Fuente Plaça del Mercat',
+        direccion: 'Plaça del Mercat, Centre',
+        lat: 39.5718,
+        lng: 2.6497,
+        imagen: imgBebedero
+      }
+    ];
+
+    const colBanos = document.getElementById('columna-banos');
+    const colBebederos = document.getElementById('columna-bebederos');
+
+    puntos.forEach((punto) => {
+      const claseEtiqueta = punto.tipo === 'bano' ? 'etiqueta-bano' : 'etiqueta-bebedero';
+
+      // Marcador sobre el mapa indicando claramente si es Baño o Bebedero
+      const icono = L.divIcon({
+        className: '',
+        html: `<span class="etiqueta-pin ${claseEtiqueta}">${punto.etiqueta}</span>`,
+        iconSize: [80, 24],
+        iconAnchor: [40, 12]
+      });
+
+      L.marker([punto.lat, punto.lng], { icon: icono })
+        .addTo(mapa)
+        .bindPopup(`<strong>${punto.etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`);
+
+      // Celda dentro de su columna correspondiente
+      const celda = document.createElement('div');
+      celda.className = 'celda-punto';
+      celda.innerHTML = `
+        <img src="${punto.imagen}" alt="${punto.etiqueta}">
+        <div>
+          <div class="nombre">${punto.nombre}</div>
+          <div class="direccion">Dirección: ${punto.direccion}</div>
+        </div>
+      `;
+
+      if (punto.tipo === 'bano') {
+        colBanos.appendChild(celda);
+      } else {
+        colBebederos.appendChild(celda);
+      }
+    });
+  </script>
+</body>
+</html>
