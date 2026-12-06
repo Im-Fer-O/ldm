@@ -3,34 +3,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palma Util</title>
+  <title>Gou Pi · Palma Útil</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
- <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
 </head>
 
 <body>
 
- <!-- Div 1: Título y subtítulo-->
-<div class="caja-titulo">
- <h1><span class="acento-azul">Gou Pi</span></h1>
-  <p>Tu guía de baños y bebederos</p>
-</div>
+  <!-- Encabezado -->
+  <header class="caja-titulo">
+    <h1><span class="acento-azul">Gou Pi</span></h1>
+    <p>Tu guía de baños y bebederos gratuitos</p>
+  </header>
 
-  <!-- Div 2: Mapa de Palma -->
-  <div class="caja-mapa">
+  <!-- Mapa de Palma -->
+  <section class="caja-mapa" aria-label="Mapa de baños y bebederos en Palma">
     <div id="mapa-palma"></div>
-  </div>
+  </section>
 
-  <!-- Div 3: Dos columnas (Baños a la izquierda, Bebederos a la derecha) -->
-  <div class="contenedor-columnas">
-    <div class="columna" id="columna-banos">
-      <h2>Baños Públicos</h2>
-    </div>
+  <!-- Secciones de puntos -->
+  <main class="contenedor-puntos">
+    <section class="caja-banos" aria-labelledby="titulo-banos">
+      <h2 class="titulo-banos" id="titulo-banos">Baños gratuitos</h2>
+      <div class="grid-banos" id="columna-banos"></div>
+    </section>
 
-    <div class="columna" id="columna-bebederos">
-      <h2>Bebederos</h2>
-    </div>
-  </div>
+    <section class="caja-bebederos" aria-labelledby="titulo-bebederos">
+      <h2 class="titulo-bebederos" id="titulo-bebederos">Bebederos</h2>
+      <div class="lista-bebederos" id="columna-bebederos"></div>
+    </section>
+  </main>
 
   <!-- Pie de página -->
   <footer class="pie-pagina">
@@ -38,7 +43,9 @@
   </footer>
 
 
-   <!-- INTERACTIVO -->
+
+
+
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     const mapa = L.map('mapa-palma').setView([39.5715, 2.6502], 14);
@@ -47,96 +54,199 @@
       attribution: '&copy; OpenStreetMap contributors'
     }).addTo(mapa);
 
-    const imgBano = 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/Public_toilet_sign_in_Europe.svg/320px-Public_toilet_sign_in_Europe.svg.png';
-    const imgBebedero = 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Drinking_fountain.jpg/320px-Drinking_fountain.jpg';
+    const imgBano = 'pinwc.png';
 
-    const puntos = [
+    const imgBebedero = 'pinagua.png';
+
+    const svgWc = `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M7 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm1 6H5a2 2 0 0 0-2 2v5h2v5h2V11h1V9zm6-6a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm3 6h-6a2 2 0 0 0-2 2v4h2v7h2v-7h2v7h2v-7h2v-4a2 2 0 0 0-2-2z"/>
+      </svg>
+    `;
+
+    const svgH2o = `
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+        <path fill="currentColor" d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+      </svg>
+    `;
+
+    const puntosPalma = [
+      // Baños (wc)
       {
-        tipo: 'bano',
-        etiqueta: 'Baño',
-        nombre: 'Baños públicos Bisbe Campins',
-        direccion: 'Carrer del Bisbe Campins, Centre',
-        lat: 39.5756,
-        lng: 2.6489,
-        imagen: imgBano
-      },
+  id: "baño-intermodal",
+  tipo: "wc",
+  nombre: "Baños Estación Intermodal",
+  direccion: "Plaça d'Espanya, s/n, Centre",
+  coords: [39.5764, 2.6548]
+},
       {
-        tipo: 'bano',
-        etiqueta: 'Baño',
-        nombre: 'WC Plaça de la Feixina',
-        direccion: 'Plaça de la Feixina, 2, Ponent',
-        lat: 39.5707,
-        lng: 2.6409,
-        imagen: imgBano
-      },
-      {
-        tipo: 'bano',
-        etiqueta: 'Baño',
-        nombre: 'WC Parc de la Mar',
+        id: 'baño-parc-mar',
+        tipo: 'wc',
+        nombre: 'Baño subterráneo Parc Mar',
         direccion: 'Zona Parc de la Mar, Centre',
-        lat: 39.5657,
-        lng: 2.6486,
-        imagen: imgBano
+        coords: [39.5656799, 2.6483904]
       },
       {
-        tipo: 'bebedero',
-        etiqueta: 'Bebedero',
+        id: 'baño-mercadona4',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: "Carrer d'Eusebi Estada, 80, Norte",
+        coords: [39.5840526, 2.6622678]
+      },
+      {
+        id: 'baño-mercadona5',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'Carrer Arxiduc Lluís Salvador, 29, Norte',
+        coords: [39.580071, 2.654525]
+      },
+      {
+        id: 'baño-mercadona6',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'Carrer del General Riera, 20, Norte',
+        coords: [39.580065, 2.647799]
+      },
+      {
+        id: 'baño-mercadona7',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'Carrer de Pere Caffaro, 11, Norte',
+        coords: [39.590915, 2.654129]
+      },
+      {
+        id: 'baño-mercadona8',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'C/ de Cotlliure, 23, Norte',
+        coords: [39.590549, 2.647064]
+      },
+      {
+        id: 'baño-mercadona9',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'Carrer de Pascual Ribot, 52, C/ Dalmau, S/N',
+        coords: [39.580991, 2.632955]
+      },
+      {
+        id: 'baño-mercadona10',
+        tipo: 'wc',
+        nombre: 'Baño Mercadona',
+        direccion: 'Avinguda Argentina, 83, Ponent',
+        coords: [39.576060, 2.640847]
+      },
+      {
+        id: 'baño-mercat',
+        tipo: 'wc',
+        nombre: 'Baño Mercat de Santa Catalina',
+        direccion: 'Plaça de la Navegació, Ponent',
+        coords: [39.571011, 2.638566]
+      },
+      {
+        id: 'baño-lidl2',
+        tipo: 'wc',
+        nombre: 'Baño Lidl',
+        direccion: 'Carrer Aragó, 42, Llevant',
+        coords: [39.577054, 2.660434]
+      },
+      {
+        id: 'baño-lidl3',
+        tipo: 'wc',
+        nombre: 'Baño Lidl',
+        direccion: "Carrer de l'Uruguai, s/n, Norte",
+        coords: [39.586508, 2.641525]
+      },
+      {
+        id: 'baño-corte-ingles',
+        tipo: 'wc',
+        nombre: 'Baño Corte Inglés',
+        direccion: "Avinguda d'Alexandre Rosselló, 12-16, Llevant",
+        coords: [39.573327, 2.656273]
+      },
+      {
+        id: 'baño-corte-ingles2',
+        tipo: 'wc',
+        nombre: 'Baño Corte Inglés',
+        direccion: 'Av. de Jaume III, 15, Centre',
+        coords: [39.572212, 2.644459]
+      },
+
+      // Bebederos (h2o)
+      {
+        id: 'fuente-santa-pagesa',
+        tipo: 'h2o',
         nombre: 'Fuente Santa Pagesa',
         direccion: 'Plaça de Santa Pagesa, 3A, Norte',
-        lat: 39.5784,
-        lng: 2.6517,
-        imagen: imgBebedero
+        coords: [39.5784, 2.6517]
       },
       {
-        tipo: 'bebedero',
-        etiqueta: 'Bebedero',
+        id: 'fuente-passeig-mallorca',
+        tipo: 'h2o',
         nombre: 'Fuente Passeig Mallorca',
         direccion: 'Pg. de Mallorca, 5C, Centre',
-        lat: 39.5741,
-        lng: 2.6430,
-        imagen: imgBebedero
+        coords: [39.5741, 2.6430]
       },
       {
-        tipo: 'bebedero',
-        etiqueta: 'Bebedero',
+        id: 'fuente-placa-mercat',
+        tipo: 'h2o',
         nombre: 'Fuente Plaça del Mercat',
         direccion: 'Plaça del Mercat, Centre',
-        lat: 39.5718,
-        lng: 2.6497,
-        imagen: imgBebedero
+        coords: [39.5718, 2.6497]
+      },
+      {
+        id: 'bebedero1',
+        tipo: 'h2o',
+        nombre: 'Bebedero',
+        direccion: "Carrer d'Anníbal, 19, Ponent",
+        coords: [39.571538, 2.637979]
+      },
+      {
+        id: 'bebedero2',
+        tipo: 'h2o',
+        nombre: 'Bebedero',
+        direccion: 'Av. de Jaume III, 46, Centre',
+        coords: [39.572602, 2.642110]
       }
     ];
 
     const colBanos = document.getElementById('columna-banos');
     const colBebederos = document.getElementById('columna-bebederos');
 
-    puntos.forEach((punto) => {
-      const claseEtiqueta = punto.tipo === 'bano' ? 'etiqueta-bano' : 'etiqueta-bebedero';
+    puntosPalma.forEach((punto) => {
+      const esBano = punto.tipo === 'wc';
+      const etiqueta = esBano ? 'WC' : 'H2O';
+      const clasePin = esBano ? 'pin-wc' : 'pin-h2o';
+      const svgPin = esBano ? svgWc : svgH2o;
+      const contenidoPin = esBano
+        ? `<img src="${imgBano}" alt="" style="width:18px;height:18px;display:block;">`
+        : `<img src="${imgBebedero}" alt="" style="width:24px;height:24px;display:block;">`;
 
-      // Marcador sobre el mapa indicando claramente si es Baño o Bebedero
       const icono = L.divIcon({
-        className: '',
-        html: `<span class="etiqueta-pin ${claseEtiqueta}">${punto.etiqueta}</span>`,
-        iconSize: [80, 24],
-        iconAnchor: [40, 12]
+        className: 'pin-limpio',
+       html: `<div class="${clasePin}">${contenidoPin}</div>`,
+        iconSize: [32, 32],
+        iconAnchor: [16, 16]
       });
 
-      L.marker([punto.lat, punto.lng], { icon: icono })
+      L.marker(punto.coords, { icon: icono })
         .addTo(mapa)
-        .bindPopup(`<strong>${punto.etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`);
+        .bindPopup(`<strong>${etiqueta}:</strong> ${punto.nombre}<br>${punto.direccion}`);
 
-      // Celda dentro de su columna correspondiente
+   const contenidoVisual = esBano
+  ? `<div class="pin-wc"><img src="${imgBano}" alt="${etiqueta} - ${punto.nombre}"></div>`
+  : `<img src="${imgBebedero}" alt="${etiqueta} - ${punto.nombre}">`;
       const celda = document.createElement('div');
       celda.className = 'celda-punto';
+      celda.dataset.id = punto.id;
       celda.innerHTML = `
-        <img src="${punto.imagen}" alt="${punto.etiqueta}">
+        ${contenidoVisual}
         <div>
           <div class="nombre">${punto.nombre}</div>
           <div class="direccion">Dirección: ${punto.direccion}</div>
         </div>
       `;
 
-      if (punto.tipo === 'bano') {
+      if (esBano) {
         colBanos.appendChild(celda);
       } else {
         colBebederos.appendChild(celda);
