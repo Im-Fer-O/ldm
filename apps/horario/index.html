@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Horario DAW</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <table>
+      <caption>
+        Hoarios DAW 2026/2027
+      </caption>
+
+      <thead>
+        <tr>
+          <th rowspan="1"></th>
+          <!-- rowspan -> modulo de espacio FILA-->
+          <th>Lunes</th>
+          <th>Martes</th>
+          <th>Miercoles</th>
+          <th>Jueves</th>
+          <th>Viernes</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <!-- 15:00 HORA -->
+        <tr>
+          <!-- TableRow TR -->
+          <th>15:00</th>
+          <td rowspan="1"></td>
+          <td class="prog">Programacion</td>
+          <td class="ldm">Lenguaje Marcas</td>
+          <td class="bd">Base de Datos</td>
+          <td class="ipo">IPO</td>
+        </tr>
+
+        <!-- 16:50 HORA -->
+        <tr>
+          <th>16:50</th>
+          <td class="ent">Entornos</td>
+          <td rowspan="1" class="prog"></td>
+          <td class="prog">Programacion</td>
+          <td rowspan="1"></td>
+          <td rowspan="1" class="ipo"></td>
+        </tr>
+
+        <!-- RECREO -->
+        <tr class="recreo">
+          <th>17:45</th>
+          <td rowspan="1"></td>
+          <td rowspan="1"></td>
+          <td>Recreo</td>
+          <td rowspan="1"></td>
+          <td rowspan="1"></td>
+        </tr>
+        <!-- 18:15 HORA -->
+        <tr>
+          <th>18:15</th>
+          <td class="dig">Digitalizacion</td>
+          <td rowspan="1"></td>
+          <td rowspan="1" class="prog"></td>
+          <td rowspan="1"></td>
+          <td class="bd">Base de Datos</td>
+        </tr>
+
+        <!-- 19:10 HORA -->
+        <tr>
+          <th>19:10</th>
+          <td class="ldm">Lenguaje Marcas</td>
+          <td rowspan="1"></td>
+          <td class="ent">Entornos</td>
+          <td class="prog">Programacion</td>
+          <td rowspan="1" class="bd"></td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

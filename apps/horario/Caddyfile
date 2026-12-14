@@ -1,0 +1,5 @@
+{$DOMAIN:localhost} {
+	root * /srv
+	encode zstd gzip
+	file_server
+}
