@@ -1,4 +1,266 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2cf;
+  position: relative;
+  font-family:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  font-size: 15px;
+  background-color: #f4f6f8;
+  color: #222222;
+  padding: 0 0 2rem 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("imagen5.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.14;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.caja-mapa,
+.contenedor-puntos {
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* 1. Cabecera con título y subtítulo unificados */
+.caja-titulo {
+  width: 100%;
+  text-align: center;
+  background: linear-gradient(135deg, #0077b6 0%, #005f8d 100%);
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 4px 16px rgba(0, 119, 182, 0.22);
+  padding: 1.75rem 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.caja-titulo h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #ffffff;
+  opacity: 1;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  margin-bottom: 0.4rem;
+}
+
+.caja-titulo h1 span {
+  color: #ffffff;
+}
+
+.caja-titulo p {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #ffffff;
+  opacity: 0.92;
+}
+
+/* 2. Mapa de Palma */
+.caja-mapa {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 12px;
+  margin-bottom: 1.75rem;
+}
+
+#mapa-palma {
+  width: 100%;
+  height: 380px;
+  border-radius: 12px;
+}
+
+/* Etiqueta junto a cada pin del mapa */
+.etiqueta-pin {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #ffffff;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.etiqueta-bano {
+  background-color: #0077b6;
+}
+
+.etiqueta-bebedero {
+  background-color: #008489;
+}
+
+/* 3. Secciones de baños (2 columnas) y bebederos */
+.contenedor-puntos {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.caja-banos,
+.caja-bebederos {
+  min-width: 0;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  padding: 16px;
+}
+
+.titulo-banos,
+.titulo-bebederos {
+  font-size: 18px;
+  color: #222222;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #0077b6;
+}
+
+.grid-banos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.lista-bebederos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.celda-punto {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border: 1px solid #eceff2;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 10px 12px;
+  background-color: #ffffff;
+}
+
+.celda-punto img {
+  width: 64px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.celda-punto > div {
+  min-width: 0;
+}
+
+.celda-punto .nombre {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.3;
+  color: #222222;
+  margin-bottom: 2px;
+}
+
+.celda-punto .direccion {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #64748b;
+}
+
+/* 4. Pie de página */
+.pie-pagina {
+  width: 100%;
+  text-align: center;
+  background-color: #005f8d;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.08);
+  padding: 1.15rem 1.25rem;
+  margin-top: 1.5rem;
+  color: #e0f4ff;
+  font-size: 0.9375rem;
+}
+
+.pie-pagina strong {
+  color: #ffffff;
+}
+
+@media (max-width: 700px) {
+  .caja-mapa,
+  .contenedor-puntos {
+    margin-left: 1rem;
+    margin-right: 1rem;
+  }
+
+  .grid-banos {
+    grid-template-columns: 1fr;
+  }
+}
+/* Quitar recuadro blanco por defecto de Leaflet en los pines */
+.leaflet-div-icon.pin-limpio {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+}
+
+#mapa-palma .leaflet-marker-icon {
+  max-width: none;
+}
+
+.pin-limpio .pin-wc,
+.pin-limpio .pin-h2o {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin: 0;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+.pin-limpio .pin-wc img,
+.pin-limpio .pin-h2o img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+}
+
+.marca-titulo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 0.4rem;
+}
+
+.logo-titulo {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  display: block;
+}
+
+.marca-titulo h1 {
+  margin-bottom: 0;
 }
