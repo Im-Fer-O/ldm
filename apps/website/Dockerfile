@@ -1,6 +1,6 @@
 FROM node:26-slim AS build
 WORKDIR /app
-COPY package.json package-lock.json ./
+COPY package*.json ./
 RUN npm ci --ignore-scripts
 COPY . .
 RUN npm run build
